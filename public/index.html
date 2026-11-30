@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b27">
+  <meta name="description" content="WorkSaathi helps workers and employers keep clear records of work agreements, attendance and payments.">
+  <title>WorkSaathi — Work records made simple</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="WorkSaathi home"><span class="brand-mark">W</span><span>Work<span class="brand-light">Saathi</span><small>Work records made simple</small></span></a>
+    <div class="top-actions"><label class="language-label" for="language">Language</label><select id="language" aria-label="Choose language"><option value="en-IN">English</option><option value="kn-IN">ಕನ್ನಡ</option><option value="hi-IN">हिन्दी</option><option value="te-IN">తెలుగు</option><option value="ta-IN">தமிழ்</option></select><button class="profile" id="roleToggle" title="Switch between worker and employer">Worker view</button></div>
+  </header>
+
+  <main class="layout" id="home">
+    <aside class="sidebar">
+      <div class="welcome"><div class="avatar" id="avatar">W</div><div><strong id="welcomeName">Welcome, Worker</strong><span id="roleCaption">Worker workspace</span></div></div>
+      <nav aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-item" data-page="agreements"><span>▤</span> Work agreements</button>
+        <button class="nav-item" data-page="attendance"><span>◷</span> Attendance</button>
+        <button class="nav-item" data-page="payments"><span>₹</span> Payments</button>
+        <button class="nav-item" data-page="records"><span>▧</span> My records</button>
+      </nav>
+      <div class="sidebar-note"><span class="note-icon">✦</span><strong>Your work matters.</strong><p>Keep every agreement, workday and payment in one place.</p></div>
+      <div class="sidebar-foot">WORKSAATHI · PROTOTYPE 1.0</div>
+    </aside>
+
+    <section class="content">
+      <div class="mobile-heading"><div><p class="eyebrow" id="todayLabel">YOUR WORKSPACE</p><h1 id="pageTitle">Good day!</h1></div><span class="status-dot">● Online prototype</span></div>
+      <div id="notice" class="notice hidden" role="status"></div>
+
+      <section class="page active" id="page-dashboard">
+        <div class="hero"><div><span class="hero-tag">✦ A clearer way to work</span><h2>Work done. Wages clear.<br><em>Peace of mind.</em></h2><p>Manage work agreements, attendance and payments without complicated paperwork.</p><button class="primary-btn" data-go="agreements">＋ Create work agreement</button></div><div class="hero-art" aria-hidden="true"><div class="art-card card-one"><span>WORK AGREEMENT</span><b>₹700</b><small>per day</small></div><div class="art-card card-two"><span>ATTENDANCE</span><b>✓</b><small>Record saved</small></div><div class="art-circle">W</div></div></div>
+        <div class="section-heading"><div><p class="eyebrow">AT A GLANCE</p><h2>Your work summary</h2></div><span class="muted" id="summaryDate"></span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon purple">▤</span><span class="stat-label">Agreements</span><strong id="statAgreements">0</strong><small>All work agreements</small></article>
+          <article class="stat-card"><span class="stat-icon green">✓</span><span class="stat-label">Days recorded</span><strong id="statDays">0</strong><small>Attendance entries</small></article>
+          <article class="stat-card"><span class="stat-icon orange">₹</span><span class="stat-label">Payments received</span><strong id="statPaid">₹0</strong><small>Recorded payments</small></article>
+          <article class="stat-card"><span class="stat-icon blue">◷</span><span class="stat-label">Needs attention</span><strong id="statPending">0</strong><small>Pending confirmations</small></article>
+        </div>
+        <div class="dashboard-columns"><article class="panel"><div class="panel-heading"><div><p class="eyebrow">LATEST ACTIVITY</p><h3>Recent records</h3></div><button class="text-btn" data-go="records">View all →</button></div><div id="recentList" class="empty-state">No records yet. Create your first work agreement to get started.</div></article><article class="panel help-panel"><span class="help-icon">🎙</span><h3>Prefer speaking?</h3><p>Tap the microphone on an agreement, attendance or payment form. WorkSaathi will turn your words into editable text.</p><button class="outline-btn" data-go="agreements">Try voice entry</button><small>Voice recognition depends on your browser and device.</small></article></div>
+      </section>
+
+      <section class="page" id="page-agreements">
+        <div class="section-heading"><div><p class="eyebrow">AGREEMENTS</p><h2>Create a work agreement</h2><p class="muted">Record the important details before work begins.</p></div></div>
+        <div class="form-layout"><form class="panel form-panel" id="agreementForm"><div class="form-title"><span class="step-number">01</span><div><h3>Work details</h3><p>Enter details or use the microphone.</p></div></div>
+          <div class="field"><label for="workerName">Worker name</label><input id="workerName" required placeholder="e.g. Ravi Kumar"></div>
+          <div class="field"><label for="employerName">Employer / contractor name</label><input id="employerName" required placeholder="e.g. Suresh Patil"></div>
+          <div class="field-row"><div class="field"><label for="workType">Type of work</label><input id="workType" required placeholder="e.g. Painting"></div><div class="field"><label for="startDate">Start date</label><input id="startDate" type="date" required></div></div>
+          <div class="field-row"><div class="field"><label for="duration">Duration (days)</label><input id="duration" type="number" min="1" required placeholder="15"></div><div class="field"><label for="dailyWage">Daily wage (₹)</label><input id="dailyWage" type="number" min="1" required placeholder="700"></div></div>
+          <div class="calculation"><span>Estimated total wages</span><strong id="estimatedTotal">₹0</strong></div>
+          <div class="field"><label for="agreementNotes">Extra terms (optional)</label><textarea id="agreementNotes" rows="3" placeholder="Working hours, overtime or other agreed terms"></textarea></div>
+          <div class="form-actions"><button type="button" class="mic-btn" data-voice="agreementNotes">🎙 Speak terms</button><button class="primary-btn" type="submit">Save agreement →</button></div>
+        </form><aside class="panel side-info"><span class="side-info-icon">🛡</span><h3>Confirm before saving</h3><p>Check the names, dates, duration and wage amount carefully. Both parties should review and agree to the details.</p><div class="info-line"><span>✓</span> Clear wage details</div><div class="info-line"><span>✓</span> Start date and duration</div><div class="info-line"><span>✓</span> Confirmation status</div><div class="disclaimer">Prototype note: this record is stored in this browser only. It is not a legally verified contract.</div></aside></div>
+        <div class="panel table-panel"><div class="panel-heading"><h3>Saved agreements</h3><span class="count-pill" id="agreementCount">0 records</span></div><div class="table-wrap"><table><thead><tr><th>Worker / employer</th><th>Work</th><th>Duration</th><th>Daily wage</th><th>Status</th><th>Action</th></tr></thead><tbody id="agreementRows"><tr><td colspan="6" class="table-empty">No agreements added yet.</td></tr></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-attendance">
+        <div class="section-heading"><div><p class="eyebrow">DAILY WORK LOG</p><h2>Record attendance</h2><p class="muted">Keep a simple record of the days worked.</p></div></div>
+        <div class="form-layout"><form class="panel form-panel" id="attendanceForm"><div class="form-title"><span class="step-number">02</span><div><h3>New attendance entry</h3><p>Select an agreement and record the workday.</p></div></div><div class="field"><label for="attendanceAgreement">Work agreement</label><select id="attendanceAgreement" required><option value="">Select an agreement</option></select></div><div class="field-row"><div class="field"><label for="attendanceDate">Date worked</label><input id="attendanceDate" type="date" required></div><div class="field"><label for="attendanceStatus">Attendance</label><select id="attendanceStatus"><option value="Present">Present — full day</option><option value="Half day">Half day</option></select></div></div><div class="field"><label for="attendanceNote">Work note (optional)</label><input id="attendanceNote" placeholder="e.g. Completed wall painting"></div><div class="form-actions"><button type="button" class="mic-btn" data-voice="attendanceNote">🎙 Speak note</button><button class="primary-btn" type="submit">Save attendance →</button></div></form><aside class="panel side-info"><span class="side-info-icon">📅</span><h3>Build your work history</h3><p>Record attendance regularly. The employer can review each entry in this prototype.</p><div class="disclaimer">Attendance entries are self-recorded and should be checked by both parties.</div></aside></div>
+        <div class="panel table-panel"><div class="panel-heading"><h3>Attendance history</h3><span class="count-pill" id="attendanceCount">0 entries</span></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Agreement</th><th>Status</th><th>Note</th><th>Confirmation</th></tr></thead><tbody id="attendanceRows"><tr><td colspan="5" class="table-empty">No attendance entries yet.</td></tr></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-payments">
+        <div class="section-heading"><div><p class="eyebrow">WAGE TRACKER</p><h2>Record a payment</h2><p class="muted">Track wages paid and the remaining balance.</p></div></div>
+        <div class="form-layout"><form class="panel form-panel" id="paymentForm"><div class="form-title"><span class="step-number">03</span><div><h3>Payment details</h3><p>Record an amount paid by the employer.</p></div></div><div class="field"><label for="paymentAgreement">Work agreement</label><select id="paymentAgreement" required><option value="">Select an agreement</option></select></div><div class="field-row"><div class="field"><label for="paymentAmount">Amount paid (₹)</label><input id="paymentAmount" type="number" min="1" required placeholder="2100"></div><div class="field"><label for="paymentDate">Payment date</label><input id="paymentDate" type="date" required></div></div><div class="field"><label for="paymentMethod">Payment method</label><select id="paymentMethod"><option>Cash</option><option>UPI</option><option>Bank transfer</option><option>Other</option></select></div><div class="field"><label for="paymentNote">Payment note (optional)</label><input id="paymentNote" placeholder="e.g. First week wages"></div><div class="form-actions"><button type="button" class="mic-btn" data-voice="paymentNote">🎙 Speak note</button><button class="primary-btn" type="submit">Save payment →</button></div></form><aside class="panel side-info"><span class="side-info-icon">₹</span><h3>Transparent payment history</h3><p>Each payment is connected to a work agreement. Review the total paid and the remaining estimated wages.</p><div class="disclaimer">The balance is an estimate based on agreement value minus recorded payments. Adjust it if workdays or terms change.</div></aside></div>
+        <div class="panel table-panel"><div class="panel-heading"><h3>Payment history</h3><span class="count-pill" id="paymentCount">0 payments</span></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Agreement</th><th>Amount</th><th>Method</th><th>Confirmation</th></tr></thead><tbody id="paymentRows"><tr><td colspan="5" class="table-empty">No payments recorded yet.</td></tr></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-records">
+        <div class="section-heading"><div><p class="eyebrow">YOUR DIGITAL HISTORY</p><h2>My work records</h2><p class="muted">Review and export your saved prototype records.</p></div><button class="primary-btn" id="downloadReport">↓ Download report</button></div>
+        <div class="records-grid"><article class="panel"><span class="stat-icon purple">▤</span><h3>Agreements</h3><strong id="recordAgreements">0</strong><p class="muted">Work terms saved</p></article><article class="panel"><span class="stat-icon green">✓</span><h3>Attendance</h3><strong id="recordAttendance">0</strong><p class="muted">Workdays recorded</p></article><article class="panel"><span class="stat-icon orange">₹</span><h3>Payments</h3><strong id="recordPayments">₹0</strong><p class="muted">Total payments entered</p></article></div>
+        <div class="panel"><div class="panel-heading"><h3>Activity timeline</h3><button class="text-btn" id="clearData">Clear demo data</button></div><div id="timeline" class="timeline empty-state">Your activity will appear here.</div></div>
+        <p class="privacy-note">Privacy for this prototype: information stays in this browser's local storage. Clearing browser data or using another device may remove or hide these records. Do not enter sensitive identity or bank details.</p>
+      </section>
+      <footer>© 2026 WorkSaathi · A prototype for clearer work records <span>Made for workers. Built for trust.</span></footer>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
