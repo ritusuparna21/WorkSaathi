@@ -1,0 +1,7 @@
+{
+  "name": "worksaathi-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Voice-first work agreement, attendance and wage record prototype",
+  "scripts": { "start": "node server.js" }
+}
